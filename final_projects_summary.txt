@@ -1,0 +1,165 @@
+Final Projects
+====================
+1. You have 10 minutes.
+
+2. You can present alone or in a group of two or three people.
+
+3. In a group presentation we must see the contribution of every member.
+
+4. Make a live, working demo that meets the basic requirements.
+
+
+
+Project-1: Real-Time Office Sensors
+-----------------------------------------
+- A common part that everybody does, and two branches. You choose one branch.
+
+Common part:
+
+1. Read the raw sensor files with Spark and build one table with one row per room and minute.
+
+2. Replay the stream file of the project folder to Kafka with the data-generator.
+
+3. Clean the stream with Spark Streaming: send broken messages to a dead letter topic and remove duplicates with a watermark.
+
+4. Calculate 10-minute windows per room and write an alert when the air is bad.
+
+5. Your own docker-compose.yaml.
+
+Branch A, Dashboard:
+
+6. Write the clean stream to Elasticsearch and show it live on a Kibana dashboard.
+
+Branch B, Prediction:
+
+6. Train an ML model in batch that predicts whether there is movement in a room.
+
+7. Predict every message of the clean stream with the model and write the result to Kafka.
+
+
+
+Project-2: Change Data Capture
+-----------------------------------
+1. Send insert, update and delete operations to a database like PostgreSQL or MySQL, with the data-generator or by hand.
+
+2. Capture these changes with Kafka Connect and Debezium.
+
+3. Send the changes to Kafka as messages.
+
+4. Consume the captured messages from Kafka with Spark Streaming or with a Kafka Connect sink connector.
+
+5. Write them to the target: MinIO, or another PostgreSQL, MySQL or MSSQL database.
+
+
+
+Project-3: Airflow/Delta Lake
+-----------------------------------
+
+1. Load the data sets tmdb_5000_credits.csv and tmdb_5000_movies.csv to MinIO by hand, with an Airflow task or with the data-generator.
+
+2. Read tmdb_5000_credits.csv and tmdb_5000_movies.csv from MinIO with Spark.
+
+3. Do the necessary (very complex) transformations with Spark.
+
+4. Write the result to MinIO in delta format, with the table names and schemas given in the problem.
+
+5. Run queries on these tables (delta files). For example: Which is the highest-grossing movie starring Tom Cruise?
+
+6. Orchestrate all of this with Airflow.
+
+
+
+Project-4: Dbt Core - Bigquery
+-------------------------------
+
+1. Install dbt-core locally and connect it to BigQuery.
+
+2. Load the day 1 csv files of the project folder to BigQuery as raw tables.
+
+3. Build the staging, snapshot (SCD Type 2) and star schema (dim_customer, dim_product, dim_date, fct_order_items) layers with dbt. The fact table is incremental and partitioned.
+
+4. Write the tests (generic, singular, unit test) and run them with dbt build.
+
+5. Load the day 2 files, run dbt build again and compare your results with the expected numbers in the homework.
+
+
+
+Project-5: From an API to a Dashboard
+-------------------------------
+
+1. Load movies from the TMDB API into ClickHouse with an Airflow DAG. The token is not in the code.
+
+2. First use the saved API responses of the project folder: everybody gets the same numbers.
+
+3. Keep the raw responses in a landing table and build the movie table from them with SQL in ClickHouse: one row per movie, safe to repeat.
+
+4. Run the DAG with the real API: pages, the request limit and a wrong token must be handled.
+
+5. Show the movies on a Superset dashboard and compare your results with the expected numbers in the problem statement.
+
+
+
+Project-6: Data Modeling for a Car Rental Company
+-------------------------------
+
+1. Read the export files of the project folder and design an operational database in third normal form (PostgreSQL).
+
+2. Load the files of day 1: clean the customer data, split the repeated columns into their own tables and reject the rows that break a rule.
+
+3. Build a star schema with three fact tables: an accumulating snapshot, a transaction fact and a periodic snapshot. The vehicle dimension is SCD Type 2.
+
+4. Load the files of day 2 with the same scripts and run the ETL again. Every step is safe to repeat.
+
+5. Write the reports and compare your results with the expected numbers in the problem statement.
+
+
+
+Project-7: From MongoDB to the Lakehouse
+-------------------------------
+
+1. Start MongoDB as a replica set and import the inspections file of the project folder.
+
+2. Write a Python producer that sends the documents and all their changes (change stream) to Kafka. It continues where it stopped after a restart.
+
+3. Keep a clean Iceberg table current with Spark Structured Streaming and MERGE: one row per inspection, also after inserts, updates and deletes.
+
+4. Apply the fixed operations file with the tool of the project folder while your pipeline runs. Stop and start a part of the pipeline in the middle.
+
+5. Query the table and its history (time travel), draw a chart and compare your results with the expected numbers in the problem statement.
+
+
+
+Project-8: Order Events, Latest State and an LLM Agent
+-------------------------------
+
+1. Apply the fixed operations file of the project folder to an orders table in PostgreSQL and publish every change to Kafka.
+
+2. Load the events to BigQuery with a consumer. Send broken messages to a dead letter topic.
+
+3. Keep the latest state of every order in a second BigQuery table with Spark Structured Streaming.
+
+4. Write an LLM agent that answers questions by calculating the numbers from the table.
+
+5. Orchestrate all of this with Airflow and compare your results with the expected numbers in the problem statement.
+
+
+
+Project-9: Funnel Logs ETL of an Online Travel Agency
+-------------------------------
+
+1. Read the daily Parquet files of the project folder from a GCS bucket.
+
+2. Validate the rows and write the rejected ones to their own table.
+
+3. Normalize the data and load it to BigQuery and to MySQL. Late and updated events must end in the right rows.
+
+4. Write the pipeline as a Python package with tests.
+
+5. Run it daily with Airflow, backfill the ten days and check that both targets are equal.
+
+
+
+Your own project
+-------------------------------
+It should be about as difficult as the projects above.
+
